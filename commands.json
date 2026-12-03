@@ -1,0 +1,27 @@
+{
+  "fist x2": {
+    "action": "close_active_window",
+    "description": "Close active window",
+    "icon": "✊ x2"
+  },
+  "red+green x2": {
+    "action": "screenshot",
+    "description": "Screenshot entire desktop",
+    "icon": "🔴🟢 x2"
+  },
+  "red+yellow x2": {
+    "action": "switch_window",
+    "description": "Switch active window (Alt+Tab)",
+    "icon": "🔴🟡 x2"
+  },
+  "red+blue x2": {
+    "action": "open_brave",
+    "description": "Open Brave browser",
+    "icon": "🔴🔵 x2"
+  },
+  "red+purple x2": {
+    "action": "open_settings",
+    "description": "Open system settings",
+    "icon": "🔴🟣 x2"
+  }
+}

@@ -1,0 +1,50 @@
+# Privacy, personal media, and runtime data (NEVER commit)
+data/
+screenshots/
+capturas/
+reports/
+logs/
+*.mp4
+*.avi
+*.mov
+*.png
+*.jpg
+*.jpeg
+*.npy
+*.npz
+*.pkl
+
+# Local diagnostic / hardware benchmark artifacts
+baseline_*.json
+FEATURES.md
+
+# Large binary weights & exported ONNX / MediaPipe models (>100 MB & auto-fetched)
+models/
+weights/
+*.onnx
+*.onnx.data
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.task
+*.tflite
+
+# Secrets & local environment
+.env
+.env.*
+*.pem
+*.key
+
+# Python & IDE caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+env/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

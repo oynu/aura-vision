@@ -1,0 +1,61 @@
+# actions.yaml
+# Rule-based action recognition configuration
+
+rules:
+  surrender:
+    enabled: true
+    min_confidence: 0.65
+    hold_duration_sec: 0.45
+    description: "Surrendering / Hands Up"
+    wrist_above_shoulders: true
+    open_palms: true
+
+  fighting:
+    enabled: true
+    min_confidence: 0.60
+    description: "Fighting / Aggressive Stance"
+    guard_stance: true
+    wrist_velocity_threshold: 0.55
+    closed_fists: true
+    expression_boost: "angry"
+
+  waving:
+    enabled: true
+    min_confidence: 0.60
+    description: "Waving Hand"
+    wrist_above_elbow: true
+    horizontal_movement_threshold: 0.35
+
+  thumbs_up:
+    enabled: true
+    min_confidence: 0.70
+    description: "Thumbs Up"
+    thumb_extended_up: true
+    fingers_curled: true
+
+  hands_on_head:
+    enabled: true
+    min_confidence: 0.65
+    description: "Hands on Head"
+    wrists_near_head: true
+    elbows_outward: true
+
+  pointing:
+    enabled: true
+    min_confidence: 0.65
+    description: "Pointing"
+    index_extended: true
+    other_fingers_curled: true
+
+  arms_crossed:
+    enabled: true
+    min_confidence: 0.65
+    description: "Arms Crossed"
+    wrists_near_opposite_elbows: true
+
+  hands_on_hips:
+    enabled: true
+    min_confidence: 0.60
+    description: "Hands on Hips"
+    wrists_near_hips: true
+    elbows_flared: true

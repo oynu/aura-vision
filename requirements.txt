@@ -1,0 +1,18 @@
+PySide6>=6.6.0
+psutil>=5.9.0
+opencv-contrib-python>=4.8.0
+mediapipe>=0.10.0
+ultralytics>=8.0.0
+onnxruntime-directml>=1.15.0; sys_platform == 'win32'
+onnxruntime>=1.15.0; sys_platform != 'win32'
+pywin32>=306; sys_platform == 'win32'
+numpy>=1.23.0
+pillow>=9.0.0
+pyyaml>=6.0.0
+scikit-learn>=1.3.0
+torch>=2.0.0
+torchvision>=0.15.0
+mss>=9.0.0
+pyautogui>=0.9.50
+pynput>=1.7.0
+git+https://github.com/openai/CLIP.git

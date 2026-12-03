@@ -1,0 +1,130 @@
+# config.yaml
+# Global Configuration for Object Tracker & Vision AI Suite
+
+camera:
+  index: 0
+  width: 640
+  height: 480
+  fps: 30
+  buffer_size: 1
+  fourcc: "MJPG"
+  mirror: true
+
+models:
+  yolo_mode: "world"               # "world" (Open-Vocabulary YOLO-World) or "coco" (COCO YOLO)
+  yolo_world_model: "yolov8s-worldv2.onnx"
+  yolo_coco_model: "yolov8n.onnx"
+  yolo_imgsz: 384                  # Input size: 320, 384, or 416
+  yolo_conf: 0.40
+  yolo_iou: 0.45
+  insightface_name: "buffalo_l"
+  face_det_size: 320
+  hair_model_path: "models/selfie_multiclass_256x256.tflite"
+  hand_model_path: "models/gesture_recognizer.task"
+  pose_model_path: "models/pose_landmarker_lite.task"
+  face_landmarker_path: "models/face_landmarker.task"
+  emotion_cnn_path: "models/enet_b0_8_best_vgaf.onnx"
+  weapon_model_path: "models/weapon_detection.onnx"
+  providers:
+    - "DmlExecutionProvider"       # DirectML GPU acceleration on Windows
+    - "CPUExecutionProvider"       # Safe CPU fallback
+
+yolo_world_classes:
+  - "marker"
+  - "sharpie"
+  - "pen"
+  - "pencil"
+  - "phone"
+  - "bottle"
+  - "cup"
+  - "keys"
+  - "remote control"
+  - "headphones"
+  - "scissors"
+  - "book"
+  - "laptop"
+  - "mouse"
+  - "person"
+
+# Per-class confidence thresholds to suppress hallucinated classes
+class_thresholds:
+  toothbrush: 0.85
+  remote control: 0.70
+  phone: 0.65
+  scissors: 0.70
+
+# Classes completely ignored from generic detector
+class_blacklist:
+  - "toothbrush"
+
+teach_mode:
+  samples_target: 35
+  similarity_threshold: 0.70
+  margin_threshold: 0.12
+  taught_dir: "data/taught_objects"
+
+weapons:
+  enabled: true
+  confidence_threshold: 0.65
+  consecutive_hits: 3
+  clip_margin_threshold: 0.12
+
+posture_attention:
+  enabled: false                   # Toggled with 's'
+  still_duration_sec: 10.0
+  still_motion_threshold: 0.025
+  weights:
+    hand_not_visible: 0.20
+    hand_in_pocket: 0.35
+    hand_behind_back: 0.35
+    standing_still: 0.25
+    confirmed_weapon: 1.00
+
+facial_expression:
+  cnn_weight: 0.65
+  blendshape_weight: 0.35
+  confidence_min: 0.45
+  calibration_duration_sec: 2.0
+
+temporal_smoothing:
+  confirm_duration_sec: 0.45
+  min_display_sec: 1.0
+  grace_period_sec: 0.35
+  ema_alpha: 0.30
+
+filters:
+  hand_overlap_iou_threshold: 0.60
+  face_overlap_iou_threshold: 0.65
+
+cadences:
+  hands: 1                         # Hands every frame for immediate gesture feedback
+  yolo: 2                          # YOLO every 2 frames
+  face_det: 3                      # Face detection every 3 frames
+  pose: 2                          # Body pose every 2 frames
+  emotion: 3                       # Emotion every 3 frames (~10 Hz)
+  weapons: 3                       # Dedicated weapon detector every 3 frames
+  heavy_attributes_refresh: 60     # Hair & deep ArcFace refresh every 60 frames
+
+thresholds:
+  face_quality_min: 0.40
+  face_sim_threshold: 0.55         # Calibrated ArcFace cosine similarity threshold (increased from 0.40)
+  face_margin_threshold: 0.10     # Margin over 2nd best candidate (increased from 0.05)
+  track_confirm_hits: 2            # Minimum consecutive detections before showing box
+  ema_box_alpha: 0.65              # EMA box coordinate smoothing factor
+
+gestures:
+  close_window_confirm_sec: 0.7
+  close_window_require_confirm: true
+
+overlay:
+  show_profiler: false             # Toggle with 'f'
+  show_objects: true               # Toggle with 'o'
+  show_faces: true                 # Toggle with 'k'
+  show_attributes: false           # Toggle with 'a'
+  show_expressions: false          # Toggle with 'e'
+  show_actions: false              # Toggle with 'b'
+  show_hands: true                 # Toggle with 'h' (ON by default)
+  show_gestures: true              # Toggle with 'g' (ON by default for immediate commands)
+  show_debug: false                # Toggle with 'd'
+  show_posture_signals: false      # Toggle with 's'
+  class_filter: []                 # Allowed classes list (empty = all)
